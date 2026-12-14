@@ -1,14 +1,14 @@
-# Job Tracker
+# Kickoff ⚽
 
-A full-stack web app to track job applications through every stage —
-from "Applied" to "Offer".
+A full-stack web app for organizing casual football matches —
+create a match, let players join, and get automatically balanced teams.
 
 ## Planned Features
 - User registration and login
-- Add, edit and delete job applications
-- Kanban board with drag & drop status changes
-- Notes and CV upload per application
-- Statistics dashboard
+- Create matches with date, pitch and player limit
+- Join / leave matches with a live attendee list
+- Player ratings and automatic team balancing
+- Match results and player statistics
 
 ## Tech Stack
 - **Frontend:** React (Vite)
