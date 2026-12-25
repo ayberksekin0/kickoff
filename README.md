@@ -1,20 +1,79 @@
 # Kickoff ⚽
 
-A full-stack web app for organizing casual football matches —
-create a match, let players join, and get automatically balanced teams.
+[![CI](https://github.com/ayberksekin0/kickcoff/actions/workflows/ci.yml/badge.svg)](https://github.com/ayberksekin0/kickcoff/actions/workflows/ci.yml)
 
-## Planned Features
-- User registration and login
-- Create matches with date, pitch and player limit
-- Join / leave matches with a live attendee list
-- Player ratings and automatic team balancing
-- Match results and player statistics
+A lineup builder for casual 5 to 8-a-side football. Open the site, tap a position on the pitch, type a name. No sign-up.
 
-## Tech Stack
-- **Frontend:** React (Vite)
-- **Backend:** Node.js, Express
-- **Database:** PostgreSQL
-- **DevOps:** Docker, GitHub Actions
+![Two teams laid out on the pitch with player ratings and team averages](docs/pitch.jpg)
 
-## Status
-🚧 In development — see [docs/LEARNING.md](docs/LEARNING.md) for the development journal.
+## Features
+
+- **Everything happens on the pitch:** tap a position to set the player's name, rating (1–10) and an optional photo or GIF
+- **Team averages** update as you go
+- **Striped kits:** pick one of 12 colour combinations for each team; players without a photo wear their team's shirt
+- **5 to 8 players per team** with a bench: change the size any time, and spare players move to the bench or back onto the pitch
+- **Every two- and three-line formation** for the chosen size (15 of them for 7-a-side), each with fixed positions
+- **Player cards:** a collectible-style card with overall score, nickname and six stats, worked out from the rating or set by hand
+- **Share as an image:** one tap turns the lineup, or a single player card, into a picture for the group chat
+- **Rearrange:** drag a player with the mouse, or use "Yerini değiştir" on a phone; players swap if the spot is taken
+- **Balance:** one button splits the players into two teams with the closest possible averages
+- **Made for weekly games:** players you typed once are suggested next time, and last week's lineup can be copied
+- **Share a link:** anyone with the link sees the lineup live and can make their own copy, but only the creator can change it
+
+## Tech stack
+
+| Part | Choice |
+|---|---|
+| Frontend | React, React Router, Vite |
+| Backend | Node.js, Express 5, Zod, Sharp, ws |
+| Database | PostgreSQL, Prisma |
+| Quality | Vitest, Supertest, GitHub Actions, Docker |
+
+The reasoning behind the design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (Turkish),
+and the development journal is in [docs/LEARNING.md](docs/LEARNING.md).
+
+## Run locally
+
+Requires Node.js 22.18 or newer. PostgreSQL does not need to be installed: `npm run db` runs a real one from an npm package.
+
+First-time setup, in `backend/`:
+
+```bash
+npm install
+cp .env.example .env
+```
+
+Then use three terminals:
+
+| Terminal | Folder | Command |
+|---|---|---|
+| 1 | `backend` | `npm run db` |
+| 2 | `backend` | `npm run db:deploy && npm run dev` |
+| 3 | `frontend` | `npm install && npm run dev` |
+
+Open http://localhost:5173.
+
+Run the tests with `npm test` in `backend/`. They use their own temporary database.
+
+To run the production image instead:
+
+```bash
+docker compose up --build
+```
+
+## Deploy
+
+[render.yaml](render.yaml) describes the server and database for [Render](https://render.com): New → Blueprint → select this repository.
+Any other host that runs a Dockerfile works too; set `DATABASE_URL` and `TRUST_PROXY` (the number of proxies in front of the app).
+
+Render's free plan sleeps after 15 minutes without traffic, and its free database expires after 30 days, so use a paid database for real use.
+
+After deploying, check `TRUST_PROXY`: create 40 lineups on one network, then one from another (e.g. mobile data).
+If the second network is blocked too, the value is too low.
+
+## Known limits
+
+- Edit rights belong to the browser that created the lineup. Clearing cookies loses them; the shared link still works and can be copied.
+- Lineups, names and photos are visible to anyone who has the link.
+- Live updates stay inside one server process. Running several instances needs a shared channel such as Redis.
+- Photos are stored in PostgreSQL. That survives redeploys, but object storage fits better at larger scale.
