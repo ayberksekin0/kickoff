@@ -4,6 +4,8 @@
 
 A lineup builder for casual 5 to 8-a-side football. Open the site, tap a position on the pitch, type a name. No sign-up.
 
+**[Open the live app](https://kickoff-xywr.onrender.com)** (the first visit after a break takes about a minute, because the free server sleeps)
+
 ![Two teams laid out on the pitch with player ratings and team averages](docs/pitch.jpg)
 
 ## Features
@@ -73,8 +75,9 @@ Any other host that runs a Dockerfile works too; set `DATABASE_URL` and `TRUST_P
 
 Render's free plan sleeps after 15 minutes without traffic, so the first visit after a break takes about a minute.
 
-After deploying, check `TRUST_PROXY`: create 40 lineups on one network, then one from another (e.g. mobile data).
-If the second network is blocked too, the value is too low.
+`TRUST_PROXY` is 3 on Render, confirmed on the live site. On another host, the `pk` value in the `RateLimit-Policy` response header is
+a hash of the visitor's address as the server sees it. It should differ between two networks and stay the same when a request
+sends a made-up `X-Forwarded-For` header.
 
 ## Known limits
 
