@@ -7,7 +7,9 @@ import { attachRealtime } from "./realtime.js";
 const server = createServer(app);
 const closeRealtime = attachRealtime(server);
 
-server.listen(config.port, () => {
+// Yayında tüm IPv4 adreslerini açıkça dinle: Render gibi platformlar isteği konteynere dışarıdan iletir.
+const host = config.isProduction ? "0.0.0.0" : undefined;
+server.listen(config.port, host, () => {
   console.log(`Kickoff API: http://localhost:${config.port}`);
 });
 
