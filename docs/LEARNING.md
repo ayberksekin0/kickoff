@@ -49,3 +49,4 @@ Kararların nedenleri [ARCHITECTURE.md](ARCHITECTURE.md) dosyasında.
 | Şema değişince API'nin 500 vermesi | Çalışan sunucu, Prisma'nın eski istemcisini bellekte tutuyordu | `npm run db:migrate` sonrası API'yi yeniden başlatmak |
 | Sürüklemeden sonraki ilk tıklamanın çalışmaması | "Sonraki tıklamayı yut" bayrağı, tıklama hiç gelmeyince açık kalıyordu | Bayrağı sürükleme biter bitmez sıfırlamak |
 | Paylaşım görselinin 2,5 saniyede hazırlanması | Chrome `canvas.toBlob` işini boş zamana erteliyor | Hemen kodlayan `toDataURL` kullanmak (60 ms) |
+| Yayındaki sitenin "Application loading"de kalması, günlükte hata olmaması | Uygulama çalışıyordu ama Render istekleri ona iletmiyordu (`x-render-routing: hibernate-pending-wake`); kesin sebep doğrulanmadı | Günlüğü yanıt başlıklarıyla karşılaştırmak, `0.0.0.0` dinlemek ve yeni sürüm göndermek |
