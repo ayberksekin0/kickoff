@@ -1,0 +1,30 @@
+# Uygulamayı yayındaki haliyle bilgisayarında çalıştırır:
+#   docker compose up --build
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: kickoff
+      POSTGRES_PASSWORD: kickoff # dışarı açılmıyor, yalnızca app erişebilir
+      POSTGRES_DB: kickoff
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kickoff"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://kickoff:kickoff@db:5432/kickoff
+      COOKIE_SECURE: "false" # yerelde HTTPS yok
+
+volumes:
+  db-data:
