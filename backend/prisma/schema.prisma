@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Sahanın üst (A) ve alt (B) yarısında oynayan takım.
+enum Side {
+  A
+  B
+}
+
+/// Bir maçın kadrosu: iki takım ve sahadaki oyuncular.
+/// ownerId bir üyelik değil, kadroyu kuran tarayıcının anahtarının özetidir.
+model Squad {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String
+  title     String
+  /// Kaleci dahil bir takımın sahadaki oyuncu sayısı.
+  teamSize  Int      @default(7)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  teams      Team[]
+  placements Placement[]
+
+  @@index([ownerId, updatedAt])
+}
+
+model Team {
+  squadId   String @db.Uuid
+  squad     Squad  @relation(fields: [squadId], references: [id], onDelete: Cascade)
+  side      Side
+  name      String
+  formation String
+  /// Forma rengi: lib/kits.js içindeki bir id.
+  kit       String
+
+  @@id([squadId, side])
+}
+
+/// Kaptanın oyuncu listesi. Bir kez yazılan oyuncu sonraki haftalarda hazır gelir.
+model Player {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String
+  name      String
+  /// Küçük harfli ad: "Ahmet" ile "ahmet" iki ayrı oyuncu olmasın.
+  nameKey   String
+  /// Son verilen puan; oyuncu yeni kadroya konurken önerilir.
+  rating    Float
+  /// Oyuncu kartındaki lakap.
+  nickname  String?
+  /// Karttaki altı özellik (1-99). Boşsa arayüz puandan hesaplar.
+  stats     Int[]    @default([])
+  photoId   String?  @db.Uuid
+  photo     Photo?   @relation(fields: [photoId], references: [id])
+  updatedAt DateTime @default(now()) @updatedAt
+
+  placements Placement[]
+
+  @@unique([ownerId, nameKey])
+  @@index([photoId])
+}
+
+/// Oyuncunun bir kadrodaki yeri ve o maçtaki puanı.
+/// Puan burada durduğu için bu haftaki puan eski kadroları değiştirmez.
+model Placement {
+  squadId  String @db.Uuid
+  squad    Squad  @relation(fields: [squadId], references: [id], onDelete: Cascade)
+  playerId String @db.Uuid
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  side     Side
+  /// 0 kaleci, 1-7 saha oyuncusu, 11-15 yedek.
+  slot     Int
+  rating   Float
+
+  @@id([squadId, playerId])
+  @@unique([squadId, side, slot])
+  @@index([playerId])
+}
+
+model Photo {
+  id        String   @id @default(uuid()) @db.Uuid
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  players Player[]
+}

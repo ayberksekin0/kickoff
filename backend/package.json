@@ -1,0 +1,53 @@
+{
+  "name": "kickoff-backend",
+  "version": "1.0.0",
+  "description": "API for the Kickoff football lineup builder",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db": "node scripts/dev-db.js",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "generate": "prisma generate",
+    "test": "vitest run",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "prisma": "7.10.1",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "embedded-postgres": "18.7.0-beta.19",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "mysql2": "^3.24.7"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true,
+    "@embedded-postgres/darwin-arm64@18.7.0-beta.19": true,
+    "@embedded-postgres/darwin-x64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-arm64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true,
+    "@embedded-postgres/windows-x64@18.7.0-beta.19": true
+  }
+}
