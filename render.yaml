@@ -1,21 +1,17 @@
-# Render Blueprint: depoyu bağlayınca sunucuyu ve veritabanını birlikte kurar.
+# Render Blueprint: depoyu bağlayınca sunucuyu kurar. Veritabanı Neon'da durur.
 services:
   - type: web
     name: kickoff
     runtime: docker
     plan: free
+    region: frankfurt # Neon'daki veritabanıyla aynı bölge: her sorgu bu yolu gider
     healthCheckPath: /api/health
     envVars:
+      # Şifre içerir, o yüzden burada yazmaz: Render kurulumda sorar.
+      # Neon'dan "Connection pooling" kapalıyken kopyalanan adres; migration'lar doğrudan bağlantı ister.
       - key: DATABASE_URL
-        fromDatabase:
-          name: kickoff-db
-          property: connectionString
+        sync: false
       # Render'ın önümüzdeki proxy sayısı. Resmî belgede yazmıyor, kullanıcıların ölçümü 3.
       # Nasıl doğrulanacağı README'de.
       - key: TRUST_PROXY
         value: "3"
-
-databases:
-  - name: kickoff-db
-    plan: free
-    postgresMajorVersion: "18"

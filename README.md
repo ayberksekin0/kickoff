@@ -63,10 +63,15 @@ docker compose up --build
 
 ## Deploy
 
-[render.yaml](render.yaml) describes the server and database for [Render](https://render.com): New → Blueprint → select this repository.
+The server runs on [Render](https://render.com) and the database on [Neon](https://neon.com). Both have a free plan.
+
+1. **Neon:** create a project in the Frankfurt region, open **Connect**, turn **Connection pooling** off and copy the connection string.
+2. **Render:** choose New → Blueprint, select this repository and paste the string as `DATABASE_URL`. [render.yaml](render.yaml) sets up the rest.
+
+Migrations run on every start, and each push to `main` deploys a new version.
 Any other host that runs a Dockerfile works too; set `DATABASE_URL` and `TRUST_PROXY` (the number of proxies in front of the app).
 
-Render's free plan sleeps after 15 minutes without traffic, and its free database expires after 30 days, so use a paid database for real use.
+Render's free plan sleeps after 15 minutes without traffic, so the first visit after a break takes about a minute.
 
 After deploying, check `TRUST_PROXY`: create 40 lineups on one network, then one from another (e.g. mobile data).
 If the second network is blocked too, the value is too low.

@@ -103,6 +103,11 @@ tek bir yeri olur. **Nerede bozulur:** iki sunucu çalışırsa birine bağlı k
 Yayında arayüzü de Express verir, geliştirmede ise Vite `/api` isteklerini 3000'e taşır. Tarayıcı iki durumda da tek
 adres görür ve CORS hiç devreye girmez.
 
+### Site ve veritabanı neden ayrı yerlerde?
+Sunucu Render'da, veritabanı Neon'da. Render'ın ücretsiz veritabanı 30 gün sonra kapanıyor, Neon'unki kapanmıyor.
+İkisi de Frankfurt'ta, çünkü her sorgu aradaki yolu gidip gelir. **Bedeli:** iki hesap ve internet üzerinden geçen,
+şifreli bir bağlantı. Bağlantı adresi şifre içerdiği için depoda değil, yalnızca Render'ın ayarlarında durur.
+
 ## İncelerken nereye bakmalı?
 
 - **Gizli bilgi:** `git status` çıktısında `backend/.env` görürsen dur.
