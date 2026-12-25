@@ -16,3 +16,9 @@ build/
 # İşletim sisteminin oluşturduğu çöp dosyalar
 .DS_Store
 Thumbs.db
+
+# Yerel geliştirme veritabanı
+backend/.data/
+
+# Test çıktıları
+coverage/
