@@ -1,6 +1,6 @@
 # Kickoff ⚽
 
-[![CI](https://github.com/ayberksekin0/kickcoff/actions/workflows/ci.yml/badge.svg)](https://github.com/ayberksekin0/kickcoff/actions/workflows/ci.yml)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
 A lineup builder for casual 5 to 8-a-side football. Open the site, tap a position on the pitch, type a name. No sign-up.
 
